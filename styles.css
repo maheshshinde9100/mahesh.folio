@@ -1142,6 +1142,7 @@ html[data-theme="dark"] .skill__icon {
 .spotlight__viewport {
   overflow: hidden;
   border-radius: 23px;
+  touch-action: pan-y;
 }
 
 .spotlight__track {

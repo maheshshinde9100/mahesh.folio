@@ -21,6 +21,7 @@
     light: '#f2eee4',
     dark: '#090a0f'
   });
+  const SWIPE_THRESHOLD = 48;
 
   function isTheme(value) {
     return THEMES.includes(value);
@@ -50,6 +51,26 @@
 
   function getRevealRadius(x, y, width, height) {
     return Math.hypot(Math.max(x, width - x), Math.max(y, height - y));
+  }
+
+  function normalizeProjectIndex(index, total) {
+    if (!Number.isFinite(total) || total <= 0) return 0;
+
+    const count = Math.trunc(total);
+    if (!Number.isFinite(index)) return 0;
+
+    return ((Math.trunc(index) % count) + count) % count;
+  }
+
+  function getSwipeDirection(deltaX, threshold = SWIPE_THRESHOLD) {
+    if (!Number.isFinite(deltaX)) return 0;
+    if (deltaX <= -threshold) return 1;
+    if (deltaX >= threshold) return -1;
+    return 0;
+  }
+
+  function getProjectStatusText(index, total, title) {
+    return `Project ${index + 1} of ${total}: ${title}`;
   }
 
   function readStoredTheme() {
@@ -153,18 +174,143 @@
     }
   }
 
+  function initSpotlight() {
+    const scope = document.querySelector('[data-spotlight]');
+    if (!scope) return;
+
+    const region = scope.closest('.spotlight') || scope;
+    const track = scope.querySelector('[data-spotlight-track]');
+    const viewport = scope.querySelector('[data-spotlight-viewport]');
+    const slides = Array.from(scope.querySelectorAll('[data-slide]'));
+    const dots = Array.from(scope.querySelectorAll('[data-spotlight-dot]'));
+    const prevButton = region.querySelector('[data-spotlight-prev]');
+    const nextButton = region.querySelector('[data-spotlight-next]');
+    const status = scope.querySelector('[data-spotlight-status]');
+
+    if (!track || slides.length === 0) return;
+
+    const titles = slides.map((slide, index) => {
+      const heading = slide.querySelector('.project__title');
+      return heading && heading.textContent.trim()
+        ? heading.textContent.trim()
+        : `Project ${index + 1}`;
+    });
+
+    let currentIndex = 0;
+    let swipeStart = null;
+
+    function goTo(rawIndex, options = {}) {
+      const { announce = true } = options;
+      const total = slides.length;
+      const index = normalizeProjectIndex(rawIndex, total);
+      currentIndex = index;
+
+      track.style.transform = `translate3d(-${index * 100}%, 0, 0)`;
+
+      slides.forEach((slide, slideIndex) => {
+        const isActive = slideIndex === index;
+        slide.toggleAttribute('inert', !isActive);
+        slide.setAttribute('aria-hidden', String(!isActive));
+      });
+
+      dots.forEach((dot, dotIndex) => {
+        const isActive = dotIndex === index;
+        dot.classList.toggle('is-active', isActive);
+
+        if (isActive) {
+          dot.setAttribute('aria-current', 'true');
+        } else {
+          dot.removeAttribute('aria-current');
+        }
+      });
+
+      if (status && announce) {
+        status.textContent = getProjectStatusText(index, total, titles[index]);
+      }
+    }
+
+    function goNext() {
+      goTo(currentIndex + 1);
+    }
+
+    function goPrevious() {
+      goTo(currentIndex - 1);
+    }
+
+    prevButton?.addEventListener('click', goPrevious);
+    nextButton?.addEventListener('click', goNext);
+
+    dots.forEach((dot, dotIndex) => {
+      dot.addEventListener('click', () => {
+        const requestedIndex = Number.parseInt(dot.dataset.spotlightDot ?? '', 10);
+        goTo(Number.isFinite(requestedIndex) ? requestedIndex : dotIndex);
+      });
+    });
+
+    region.addEventListener('keydown', (event) => {
+      if (event.altKey || event.ctrlKey || event.metaKey) return;
+
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        goPrevious();
+      } else if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        goNext();
+      } else if (event.key === 'Home') {
+        event.preventDefault();
+        goTo(0);
+      } else if (event.key === 'End') {
+        event.preventDefault();
+        goTo(slides.length - 1);
+      }
+    });
+
+    if (viewport) {
+      viewport.addEventListener('pointerdown', (event) => {
+        if (event.pointerType === 'mouse') return;
+        swipeStart = { id: event.pointerId, x: event.clientX, y: event.clientY };
+      });
+
+      viewport.addEventListener('pointerup', (event) => {
+        if (!swipeStart || swipeStart.id !== event.pointerId) return;
+
+        const deltaX = event.clientX - swipeStart.x;
+        const deltaY = event.clientY - swipeStart.y;
+        swipeStart = null;
+
+        if (Math.abs(deltaY) > Math.abs(deltaX)) return;
+
+        const direction = getSwipeDirection(deltaX);
+        if (direction !== 0) goTo(currentIndex + direction);
+      });
+
+      viewport.addEventListener('pointercancel', () => {
+        swipeStart = null;
+      });
+    }
+
+    goTo(0, { announce: false });
+  }
+
   function init() {
     initTheme();
+    initSpotlight();
   }
 
   return {
+    SWIPE_THRESHOLD,
     THEME_STORAGE_KEY,
     THEMES,
     getInitialTheme,
     getNextTheme,
+    getProjectStatusText,
     getRevealRadius,
+    getSwipeDirection,
     init,
+    initSpotlight,
+    initTheme,
     isTheme,
+    normalizeProjectIndex,
     resolveRevealOrigin
   };
 });
