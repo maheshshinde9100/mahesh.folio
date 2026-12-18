@@ -73,6 +73,13 @@
     return `Project ${index + 1} of ${total}: ${title}`;
   }
 
+  function getGlowPosition(clientX, clientY, rect) {
+    return {
+      x: Math.min(Math.max(clientX - rect.left, 0), rect.width),
+      y: Math.min(Math.max(clientY - rect.top, 0), rect.height)
+    };
+  }
+
   function readStoredTheme() {
     try {
       const stored = window.localStorage.getItem(THEME_STORAGE_KEY);
@@ -381,11 +388,55 @@
     });
   }
 
+  function initCardGlow() {
+    const card = document.querySelector('.profile-card');
+    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    if (!card || !finePointer.matches || reducedMotion.matches) return;
+
+    let frame = null;
+    let lastPointerEvent = null;
+
+    function paintGlow() {
+      frame = null;
+      if (!lastPointerEvent) return;
+
+      const rect = card.getBoundingClientRect();
+      const position = getGlowPosition(
+        lastPointerEvent.clientX,
+        lastPointerEvent.clientY,
+        rect
+      );
+
+      card.style.setProperty('--glow-x', `${position.x}px`);
+      card.style.setProperty('--glow-y', `${position.y}px`);
+    }
+
+    card.addEventListener('pointermove', (event) => {
+      if (event.pointerType !== 'mouse' && event.pointerType !== 'pen') return;
+
+      lastPointerEvent = event;
+      if (frame === null) {
+        frame = window.requestAnimationFrame(paintGlow);
+      }
+    });
+
+    card.addEventListener('pointerleave', () => {
+      lastPointerEvent = null;
+      if (frame !== null) {
+        window.cancelAnimationFrame(frame);
+        frame = null;
+      }
+    });
+  }
+
   function init() {
     initTheme();
     initSpotlight();
     initCopyEmail();
     initYear();
+    initCardGlow();
   }
 
   return {
@@ -393,12 +444,14 @@
     THEME_STORAGE_KEY,
     THEMES,
     copyTextWithFallback,
+    getGlowPosition,
     getInitialTheme,
     getNextTheme,
     getProjectStatusText,
     getRevealRadius,
     getSwipeDirection,
     init,
+    initCardGlow,
     initCopyEmail,
     initSpotlight,
     initTheme,

@@ -2261,8 +2261,34 @@ html[data-theme="dark"] .theme-toggle__icon--sun {
   mix-blend-mode: normal;
 }
 
-html[data-theme-switching] .theme-toggle__thumb {
-  transition-duration: 0.2s;
+/* ==========================================================================
+   Pointer glow
+   ========================================================================== */
+
+.profile-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: inherit;
+  background: radial-gradient(
+    380px circle at var(--glow-x, 50%) var(--glow-y, 50%),
+    var(--glow),
+    transparent 68%
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.45s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .profile-card:hover {
+    border-color: var(--line-strong);
+  }
+
+  .profile-card:hover::after {
+    opacity: 1;
+  }
 }
 
 @keyframes rise-in {
