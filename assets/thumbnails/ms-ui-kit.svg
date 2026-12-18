@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1d0d49"/>
+      <stop offset=".52" stop-color="#5b21b6"/>
+      <stop offset="1" stop-color="#db2777"/>
+    </linearGradient>
+    <radialGradient id="halo" cx=".2" cy=".1" r=".9">
+      <stop offset="0" stop-color="#f9a8d4" stop-opacity=".58"/>
+      <stop offset="1" stop-color="#f9a8d4" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="coral" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffd0a8"/>
+      <stop offset="1" stop-color="#fb7185"/>
+    </linearGradient>
+    <linearGradient id="lime" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ecfccb"/>
+      <stop offset="1" stop-color="#86efac"/>
+    </linearGradient>
+    <linearGradient id="pink" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fde68a"/>
+      <stop offset="1" stop-color="#f472b6"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="128" height="128" rx="30" fill="url(#bg)"/>
+  <rect width="128" height="128" rx="30" fill="url(#halo)"/>
+  <circle cx="110" cy="106" r="34" fill="#f472b6" opacity=".2"/>
+  <circle cx="18" cy="22" r="26" fill="#ffffff" opacity=".08"/>
+  <rect x="1" y="1" width="126" height="126" rx="29" fill="none" stroke="#ffffff" stroke-opacity=".24" stroke-width="1.5"/>
+
+  <rect x="31" y="29" width="31" height="31" rx="10" fill="url(#coral)"/>
+  <circle cx="41.5" cy="39.5" r="3.2" fill="#ffffff" opacity=".78"/>
+  <path d="M41.5 47.5h10" stroke="#7c2d12" stroke-width="3" stroke-linecap="round" opacity=".38"/>
+
+  <circle cx="85" cy="44.5" r="15.5" fill="url(#lime)"/>
+  <path d="M78.5 44.5c3.4-4.2 9.6-4.2 13 0" fill="none" stroke="#14532d" stroke-width="3" stroke-linecap="round" opacity=".52"/>
+
+  <rect x="31" y="72" width="33" height="19" rx="9.5" fill="#ffffff" fill-opacity=".94"/>
+  <circle cx="54.5" cy="81.5" r="5.5" fill="#7c3aed"/>
+
+  <rect x="72.5" y="69.5" width="24" height="24" rx="7" transform="rotate(45 84.5 81.5)" fill="url(#pink)"/>
+
+  <path d="M103 16.5c.7 4.4 3 6.7 7.4 7.4-4.4.7-6.7 3-7.4 7.4-.7-4.4-3-6.7-7.4-7.4 4.4-.7 6.7-3 7.4-7.4Z" fill="#ffffff" opacity=".92"/>
+  <circle cx="21" cy="95" r="3" fill="#f9a8d4" opacity=".74"/>
+</svg>

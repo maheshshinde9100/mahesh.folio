@@ -52,8 +52,6 @@
 
   --tile-bg: #ffffff;
   --ring-track: rgba(23, 24, 28, 0.09);
-  --mock-ink: #17181c;
-  --mock-muted: rgba(23, 24, 28, 0.52);
   --toggle-track: rgba(23, 24, 28, 0.07);
   --toggle-thumb: #ffffff;
   --toggle-icon: #74757f;
@@ -116,8 +114,6 @@ html[data-theme="dark"] {
 
   --tile-bg: #1a1d27;
   --ring-track: rgba(255, 255, 255, 0.12);
-  --mock-ink: #17181c;
-  --mock-muted: rgba(23, 24, 28, 0.54);
   --toggle-track: rgba(255, 255, 255, 0.085);
   --toggle-thumb: #1c202b;
   --toggle-icon: #7d8191;
@@ -473,13 +469,31 @@ p {
   letter-spacing: 0.005em;
 }
 
-.site-footer__copy,
-.site-footer__note {
+.site-footer__copy {
   color: var(--muted);
 }
 
-.site-footer__note {
-  text-align: center;
+.site-footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 2px 6px;
+}
+
+.site-footer__links a {
+  padding: 4px 8px;
+  border-radius: 8px;
+  color: var(--ink-soft);
+  font-weight: 700;
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.site-footer__links a:hover {
+  background: var(--ghost-bg);
+  color: var(--accent);
 }
 
 .site-footer__top {
@@ -559,65 +573,52 @@ p {
 .avatar {
   position: relative;
   flex: none;
-  width: 68px;
-  height: 68px;
+  width: 74px;
+  height: 74px;
 }
 
 .avatar__tile {
   position: relative;
-  display: grid;
   width: 100%;
   height: 100%;
-  place-items: center;
+  padding: 2px;
   overflow: hidden;
-  border-radius: 22px;
-  background:
-    radial-gradient(120% 120% at 14% 8%, #ffc08a 0%, #ff6d40 34%, #e84c24 58%, #8036d4 128%);
-  color: #fffaf4;
+  border-radius: 24px;
+  background: linear-gradient(145deg, #ffc08a 0%, #ff6d40 30%, #e84c24 56%, #8036d4 120%);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.42),
     0 16px 30px -14px rgba(232, 76, 36, 0.72);
+  transition:
+    transform 0.45s var(--ease-spring),
+    box-shadow 0.45s var(--ease-out);
 }
 
-.avatar__tile::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: radial-gradient(rgba(255, 255, 255, 0.26) 1px, transparent 1px);
-  background-size: 9px 9px;
-  opacity: 0.55;
-  -webkit-mask-image: linear-gradient(140deg, #000, transparent 72%);
-  mask-image: linear-gradient(140deg, #000, transparent 72%);
+.avatar:hover .avatar__tile {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.42),
+    0 20px 34px -14px rgba(232, 76, 36, 0.8);
+  transform: rotate(-2deg) scale(1.03);
 }
 
 .avatar__tile::after {
   content: "";
   position: absolute;
-  right: -18px;
-  bottom: -22px;
-  width: 58px;
-  height: 58px;
-  border: 1px solid rgba(255, 255, 255, 0.32);
-  border-radius: 50%;
+  inset: 2px;
+  z-index: 2;
+  border-radius: 22px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22);
+  pointer-events: none;
 }
 
-.avatar__letter {
-  position: relative;
-  z-index: 1;
-  font-family: var(--font-serif);
-  font-size: 2.55rem;
-  line-height: 1;
-  transform: translateY(-1px);
-  text-shadow: 0 4px 14px rgba(60, 20, 10, 0.24);
-}
-
-.avatar__spark {
-  position: absolute;
-  top: 9px;
-  right: 9px;
-  z-index: 1;
-  color: #fff3d5;
-  animation: sparkle 6s ease-in-out infinite;
+.avatar__photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 22px;
+  background: #1a1c24;
+  filter: saturate(1.04) contrast(1.03);
+  object-fit: cover;
+  object-position: 50% 36%;
 }
 
 .avatar__presence {
@@ -632,19 +633,6 @@ p {
   background: var(--success);
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
   transition: border-color 0.45s var(--ease-out);
-}
-
-@keyframes sparkle {
-  0%,
-  100% {
-    opacity: 0.95;
-    transform: rotate(0deg) scale(1);
-  }
-
-  50% {
-    opacity: 0.7;
-    transform: rotate(24deg) scale(0.88);
-  }
 }
 
 .hero__location {
@@ -1200,16 +1188,22 @@ html[data-theme="dark"] .skill__icon {
   mask-image: linear-gradient(150deg, #000, transparent 72%);
 }
 
-.project__art--ledgerly {
-  background: linear-gradient(150deg, #ffa16c 0%, #ff6c3e 46%, #df451f 100%);
+.project__art--cryptenv {
+  background:
+    radial-gradient(120% 96% at 12% 6%, rgba(125, 211, 252, 0.32), transparent 58%),
+    linear-gradient(150deg, #0a1c33 0%, #0f426b 48%, #0d7a70 100%);
 }
 
-.project__art--pulseboard {
-  background: linear-gradient(150deg, #2a2266 0%, #5141c9 48%, #9182ff 100%);
+.project__art--ms-ui-kit {
+  background:
+    radial-gradient(120% 96% at 12% 6%, rgba(249, 168, 212, 0.36), transparent 58%),
+    linear-gradient(150deg, #241057 0%, #6425c9 48%, #c03ad6 100%);
 }
 
-.project__art--paperplane {
-  background: linear-gradient(150deg, #e8ffb5 0%, #c8f169 44%, #75d9b6 100%);
+.project__art--shellreq {
+  background:
+    radial-gradient(120% 96% at 12% 6%, rgba(253, 186, 116, 0.38), transparent 58%),
+    linear-gradient(150deg, #3d1608 0%, #b93b0e 52%, #f08c2e 100%);
 }
 
 .art-orb {
@@ -1224,7 +1218,7 @@ html[data-theme="dark"] .skill__icon {
   right: -32px;
   width: 112px;
   height: 112px;
-  background: rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.16);
 }
 
 .art-orb--two {
@@ -1232,324 +1226,37 @@ html[data-theme="dark"] .skill__icon {
   left: -28px;
   width: 76px;
   height: 76px;
-  border: 1px solid rgba(255, 255, 255, 0.34);
-  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.08);
 }
 
-.project__art--paperplane .art-orb--one {
-  background: rgba(23, 24, 28, 0.1);
-}
-
-.project__art--paperplane .art-orb--two {
-  border-color: rgba(23, 24, 28, 0.16);
-  background: rgba(255, 255, 255, 0.2);
-}
-
-.mock {
+.project__thumb {
   position: relative;
   z-index: 1;
-  width: 136px;
-  border-radius: 13px;
-  transform: rotate(var(--mock-rotate, 0deg)) scale(var(--mock-scale, 1));
-  transition: transform 0.5s var(--ease-spring);
-}
-
-.project__art:hover .mock {
-  transform: translateY(-4px) rotate(0deg) scale(calc(var(--mock-scale, 1) + 0.04));
-}
-
-.mock--ledgerly {
-  --mock-rotate: -4deg;
-  background: #fffaf5;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    0 20px 32px -16px rgba(86, 26, 6, 0.58);
-  color: var(--mock-ink);
-}
-
-.mock__chrome {
-  display: flex;
-  align-items: center;
-  gap: 3px;
-  padding: 7px 8px 6px;
-  border-bottom: 1px solid rgba(23, 24, 28, 0.07);
-}
-
-.mock__chrome i {
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: rgba(23, 24, 28, 0.2);
-}
-
-.mock__chrome span {
-  margin-left: 4px;
-  color: var(--mock-muted);
-  font-family: var(--font-mono);
-  font-size: 5.5px;
-  line-height: 1;
-  letter-spacing: 0.03em;
-}
-
-.mock__canvas {
-  padding: 8px 9px 10px;
-}
-
-.mock__row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 4px;
-  margin-bottom: 2px;
-}
-
-.mock__label {
-  color: var(--mock-muted);
-  font-size: 6.5px;
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: 0.01em;
-}
-
-.mock__badge {
-  padding: 2px 4px;
-  border-radius: 999px;
-  background: rgba(14, 123, 83, 0.13);
-  color: #0b6e4a;
-  font-size: 5.5px;
-  font-weight: 800;
-  line-height: 1.1;
-}
-
-.mock__value {
   display: block;
-  margin-bottom: 9px;
-  color: #17181c;
-  font-size: 15px;
-  font-weight: 800;
-  letter-spacing: -0.045em;
-  line-height: 1;
+  width: 108px;
+  height: 108px;
+  border-radius: 28px;
+  filter: drop-shadow(0 20px 22px rgba(6, 10, 22, 0.46));
+  pointer-events: none;
+  transform: rotate(var(--thumb-rotate, -3deg));
+  transition:
+    transform 0.55s var(--ease-spring),
+    filter 0.45s ease;
+  user-select: none;
 }
 
-.mock__bars {
-  display: flex;
-  align-items: flex-end;
-  gap: 4px;
-  height: 35px;
-  padding-top: 3px;
-  border-bottom: 1px solid rgba(23, 24, 28, 0.08);
+.project__art--ms-ui-kit .project__thumb {
+  --thumb-rotate: 3deg;
 }
 
-.mock__bars i {
-  flex: 1;
-  height: var(--bar);
-  border-radius: 3px 3px 1px 1px;
-  background: linear-gradient(to top, #ff7a52, #ffb089);
+.project__art--shellreq .project__thumb {
+  --thumb-rotate: -2deg;
 }
 
-.mock__bars i:last-child {
-  background: linear-gradient(to top, #e84c24, #ff6b3d);
-}
-
-.mock--pulse {
-  --mock-rotate: 3.5deg;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 9px;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  background: #141628;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.16),
-    0 20px 34px -16px rgba(8, 6, 38, 0.75);
-  color: #f5f3ff;
-}
-
-.mock__ring {
-  position: relative;
-  display: grid;
-  flex: none;
-  width: 48px;
-  height: 48px;
-  place-items: center;
-  border-radius: 50%;
-  background: conic-gradient(#cfc7ff 0 72%, rgba(255, 255, 255, 0.14) 72% 100%);
-}
-
-.mock__ring::before {
-  content: "";
-  position: absolute;
-  inset: 5px;
-  border-radius: 50%;
-  background: #191b32;
-}
-
-.mock__ring span {
-  position: relative;
-  color: #ffffff;
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: -0.04em;
-  line-height: 1;
-}
-
-.mock__ring small {
-  font-size: 6px;
-  font-weight: 700;
-  opacity: 0.65;
-}
-
-.mock__pulse-copy {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: 5px;
-  min-width: 0;
-}
-
-.mock--pulse .mock__label {
-  color: rgba(245, 243, 255, 0.64);
-  font-size: 6px;
-}
-
-.mock__task {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-}
-
-.mock__task i {
-  flex: none;
-  width: 5px;
-  height: 5px;
-  border: 1px solid rgba(255, 255, 255, 0.4);
-  border-radius: 50%;
-}
-
-.mock__task span {
-  display: block;
-  width: 88%;
-  height: 3px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.27);
-}
-
-.mock__task:nth-child(3) span {
-  width: 68%;
-}
-
-.mock__task--done i {
-  border-color: #7ef0c4;
-  background: #7ef0c4;
-  box-shadow: inset 0 0 0 1px #191b32;
-}
-
-.mock__task--done span {
-  width: 56%;
-  opacity: 0.55;
-}
-
-.mock--paper {
-  --mock-rotate: -3deg;
-  padding: 9px;
-  background: #fffdf6;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    0 20px 32px -16px rgba(30, 64, 36, 0.5);
-  color: #17181c;
-}
-
-.mock__type {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-  padding: 7px 9px;
-  border-radius: 9px;
-  background: #17181c;
-  color: #c8f169;
-}
-
-.mock__aa {
-  font-family: var(--font-serif);
-  font-size: 26px;
-  font-style: italic;
-  line-height: 0.86;
-}
-
-.mock__swatches {
-  display: flex;
-  gap: 3px;
-}
-
-.mock__swatches i {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: #ff6b3d;
-}
-
-.mock__swatches i:nth-child(2) {
-  background: #c8f169;
-}
-
-.mock__swatches i:nth-child(3) {
-  background: #f5f1e8;
-}
-
-.mock__pillrow {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-  margin-top: 8px;
-}
-
-.mock__pill {
-  padding: 3px 8px;
-  border-radius: 999px;
-  background: #ff6b3d;
-  color: #ffffff;
-  font-size: 5.8px;
-  font-weight: 800;
-  letter-spacing: 0.02em;
-  line-height: 1.3;
-}
-
-.mock__toggle {
-  position: relative;
-  width: 22px;
-  height: 12px;
-  border-radius: 999px;
-  background: #17181c;
-}
-
-.mock__toggle::after {
-  content: "";
-  position: absolute;
-  top: 2px;
-  right: 2px;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #c8f169;
-}
-
-.mock__lines {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  margin-top: 8px;
-}
-
-.mock__lines i {
-  height: 3px;
-  border-radius: 999px;
-  background: rgba(23, 24, 28, 0.14);
-}
-
-.mock__lines i:last-child {
-  width: 62%;
+.project__art:hover .project__thumb {
+  filter: drop-shadow(0 26px 26px rgba(6, 10, 22, 0.5));
+  transform: translateY(-4px) rotate(0deg) scale(1.06);
 }
 
 .project__body {
@@ -1717,8 +1424,9 @@ html[data-theme="dark"] .skill__icon {
     min-height: 166px;
   }
 
-  .mock {
-    --mock-scale: 0.93;
+  .project__thumb {
+    width: 102px;
+    height: 102px;
   }
 }
 
@@ -1802,8 +1510,9 @@ html[data-theme="dark"] .skill__icon {
     min-height: 186px;
   }
 
-  .mock {
-    --mock-scale: 1.06;
+  .project__thumb {
+    width: 114px;
+    height: 114px;
   }
 
   .project__body {
@@ -1855,16 +1564,17 @@ html[data-theme="dark"] .skill__icon {
   }
 
   .avatar {
-    width: 62px;
-    height: 62px;
+    width: 64px;
+    height: 64px;
   }
 
   .avatar__tile {
-    border-radius: 20px;
+    border-radius: 21px;
   }
 
-  .avatar__letter {
-    font-size: 2.3rem;
+  .avatar__tile::after,
+  .avatar__photo {
+    border-radius: 19px;
   }
 
   .hero__location {
@@ -1978,8 +1688,9 @@ html[data-theme="dark"] .skill__icon {
     border-radius: 14px;
   }
 
-  .mock {
-    --mock-scale: 1.14;
+  .project__thumb {
+    width: 116px;
+    height: 116px;
   }
 
   .project__body {
@@ -2342,7 +2053,6 @@ html[data-theme="dark"] .theme-toggle__icon--sun {
   }
 
   .backdrop__orb,
-  .avatar__spark,
   .status-pill__dot::after {
     animation: none !important;
   }

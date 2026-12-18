@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#140e0b"/>
+      <stop offset=".5" stop-color="#431b09"/>
+      <stop offset="1" stop-color="#c2410c"/>
+    </linearGradient>
+    <radialGradient id="halo" cx=".2" cy=".12" r=".9">
+      <stop offset="0" stop-color="#fdba74" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#fdba74" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="amber" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff7ed"/>
+      <stop offset="1" stop-color="#fbbf24"/>
+    </linearGradient>
+    <linearGradient id="badge" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fde047"/>
+      <stop offset="1" stop-color="#f97316"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="128" height="128" rx="30" fill="url(#bg)"/>
+  <rect width="128" height="128" rx="30" fill="url(#halo)"/>
+  <circle cx="110" cy="102" r="32" fill="#fb923c" opacity=".2"/>
+  <circle cx="20" cy="22" r="28" fill="#ffffff" opacity=".07"/>
+  <rect x="1" y="1" width="126" height="126" rx="29" fill="none" stroke="#fdba74" stroke-opacity=".34" stroke-width="1.5"/>
+
+  <rect x="21" y="34" width="86" height="68" rx="16" fill="#090b10" fill-opacity=".82" stroke="#fdba74" stroke-opacity=".42" stroke-width="2.5"/>
+
+  <circle cx="36" cy="48.5" r="2.8" fill="#fb923c"/>
+  <circle cx="46" cy="48.5" r="2.8" fill="#fdba74"/>
+  <circle cx="56" cy="48.5" r="2.8" fill="#fde68a"/>
+  <path d="M29 58h70" stroke="#ffffff" stroke-opacity=".12" stroke-width="1.5"/>
+
+  <path d="M36 68.5 51 78.5 36 88.5" fill="none" stroke="url(#amber)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M59 88.5h19" stroke="#fde68a" stroke-width="6.5" stroke-linecap="round"/>
+
+  <circle cx="99" cy="30" r="14.5" fill="url(#badge)" stroke="#1b0d06" stroke-opacity=".55" stroke-width="2.5"/>
+  <path d="M93.5 35.5 104.5 24.5M96.8 24.5h7.7v7.7" fill="none" stroke="#1f1208" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
