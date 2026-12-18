@@ -1,0 +1,18 @@
+{
+  "name": "avefold-profile-card",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A responsive personal profile card for Mahesh Shinde, built with semantic HTML, modern CSS, and vanilla JavaScript.",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test",
+    "check": "node --check script.js && node --check server.mjs"
+  },
+  "keywords": [
+    "profile-card",
+    "portfolio",
+    "vanilla-javascript",
+    "accessible-ui"
+  ],
+  "license": "MIT"
+}
