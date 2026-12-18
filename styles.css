@@ -866,6 +866,12 @@ p {
   color: var(--success);
 }
 
+.btn--ghost[data-state="error"] {
+  border-color: color-mix(in srgb, var(--accent) 48%, transparent);
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+
 .hero__note {
   display: flex;
   align-items: center;
@@ -2174,6 +2180,62 @@ html[data-theme="dark"] .theme-toggle__thumb {
   transition:
     color 0.3s ease,
     transform 0.45s var(--ease-spring);
+}
+
+/* ==========================================================================
+   Toast feedback
+   ========================================================================== */
+
+.toast {
+  position: fixed;
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  left: 50%;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  max-width: calc(100vw - 32px);
+  padding: 8px 15px 8px 9px;
+  border: 1px solid color-mix(in srgb, var(--primary-ink) 14%, transparent);
+  border-radius: 16px;
+  background: var(--primary-bg);
+  color: var(--primary-ink);
+  box-shadow:
+    0 18px 46px -16px rgba(0, 0, 0, 0.52),
+    inset 0 1px 0 color-mix(in srgb, var(--primary-ink) 12%, transparent);
+  font-size: 0.79rem;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+  line-height: 1.35;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 14px) scale(0.96);
+  transition:
+    opacity 0.25s ease,
+    transform 0.35s var(--ease-out),
+    visibility 0s linear 0.35s;
+  visibility: hidden;
+}
+
+.toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0) scale(1);
+  transition:
+    opacity 0.22s ease,
+    transform 0.45s var(--ease-spring),
+    visibility 0s linear 0s;
+  visibility: visible;
+}
+
+.toast__icon {
+  display: grid;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--success);
+  color: var(--card-solid);
 }
 
 html[data-theme="light"] .theme-toggle__icon--sun,

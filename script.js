@@ -292,25 +292,120 @@
     goTo(0, { announce: false });
   }
 
+  function copyTextWithFallback(text) {
+    const area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.position = 'fixed';
+    area.style.top = '0';
+    area.style.left = '-9999px';
+    area.style.opacity = '0';
+    document.body.appendChild(area);
+    area.select();
+    area.setSelectionRange(0, area.value.length);
+
+    let succeeded = false;
+    try {
+      succeeded = document.execCommand('copy');
+    } catch {
+      succeeded = false;
+    }
+
+    area.remove();
+    return succeeded;
+  }
+
+  async function writeToClipboard(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch {
+        /* Permission can be denied; fall back to a temporary selection. */
+      }
+    }
+
+    return copyTextWithFallback(text);
+  }
+
+  function initCopyEmail() {
+    const buttons = Array.from(document.querySelectorAll('[data-copy-email]'));
+    if (buttons.length === 0) return;
+
+    const toast = document.querySelector('[data-toast]');
+    const toastMessage = toast ? toast.querySelector('[data-toast-message]') : null;
+    const resetTimers = new WeakMap();
+    let toastTimer = null;
+
+    function showToast(message) {
+      if (!toast || !toastMessage) return;
+
+      toastMessage.textContent = message;
+      toast.classList.add('is-visible');
+      window.clearTimeout(toastTimer);
+      toastTimer = window.setTimeout(() => {
+        toast.classList.remove('is-visible');
+      }, 2800);
+    }
+
+    buttons.forEach((button) => {
+      const label = button.querySelector('[data-copy-label]');
+      const defaultLabel = label ? label.textContent.trim() : 'Copy email';
+      const email = (button.dataset.email || '').trim();
+
+      if (!email) return;
+
+      button.addEventListener('click', async () => {
+        const copied = await writeToClipboard(email);
+        const pendingReset = resetTimers.get(button);
+        if (pendingReset) window.clearTimeout(pendingReset);
+
+        if (label) label.textContent = copied ? 'Copied!' : 'Copy failed';
+        button.dataset.state = copied ? 'copied' : 'error';
+        showToast(copied ? 'Email copied to clipboard' : `Copy failed — email is ${email}`);
+
+        const timer = window.setTimeout(() => {
+          if (label) label.textContent = defaultLabel;
+          delete button.dataset.state;
+        }, 2200);
+
+        resetTimers.set(button, timer);
+      });
+    });
+  }
+
+  function initYear() {
+    const year = String(new Date().getFullYear());
+    document.querySelectorAll('[data-year]').forEach((node) => {
+      node.textContent = year;
+    });
+  }
+
   function init() {
     initTheme();
     initSpotlight();
+    initCopyEmail();
+    initYear();
   }
 
   return {
     SWIPE_THRESHOLD,
     THEME_STORAGE_KEY,
     THEMES,
+    copyTextWithFallback,
     getInitialTheme,
     getNextTheme,
     getProjectStatusText,
     getRevealRadius,
     getSwipeDirection,
     init,
+    initCopyEmail,
     initSpotlight,
     initTheme,
+    initYear,
     isTheme,
     normalizeProjectIndex,
-    resolveRevealOrigin
+    resolveRevealOrigin,
+    writeToClipboard
   };
 });
