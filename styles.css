@@ -1243,20 +1243,21 @@ html[data-theme="dark"] .skill__icon {
   z-index: 1;
   width: 136px;
   border-radius: 13px;
+  transform: rotate(var(--mock-rotate, 0deg)) scale(var(--mock-scale, 1));
   transition: transform 0.5s var(--ease-spring);
 }
 
 .project__art:hover .mock {
-  transform: translateY(-4px) rotate(0deg) scale(1.04);
+  transform: translateY(-4px) rotate(0deg) scale(calc(var(--mock-scale, 1) + 0.04));
 }
 
 .mock--ledgerly {
+  --mock-rotate: -4deg;
   background: #fffaf5;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.9),
     0 20px 32px -16px rgba(86, 26, 6, 0.58);
   color: var(--mock-ink);
-  transform: rotate(-4deg);
 }
 
 .mock__chrome {
@@ -1344,6 +1345,7 @@ html[data-theme="dark"] .skill__icon {
 }
 
 .mock--pulse {
+  --mock-rotate: 3.5deg;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -1354,7 +1356,6 @@ html[data-theme="dark"] .skill__icon {
     inset 0 1px 0 rgba(255, 255, 255, 0.16),
     0 20px 34px -16px rgba(8, 6, 38, 0.75);
   color: #f5f3ff;
-  transform: rotate(3.5deg);
 }
 
 .mock__ring {
@@ -1442,13 +1443,13 @@ html[data-theme="dark"] .skill__icon {
 }
 
 .mock--paper {
+  --mock-rotate: -3deg;
   padding: 9px;
   background: #fffdf6;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.9),
     0 20px 32px -16px rgba(30, 64, 36, 0.5);
   color: #17181c;
-  transform: rotate(-3deg);
 }
 
 .mock__type {
@@ -1692,4 +1693,402 @@ html[data-theme="dark"] .skill__icon {
 
 .spotlight__hint span {
   margin-left: 3px;
+}
+
+/* ==========================================================================
+   Responsive layout
+   ========================================================================== */
+
+@media (min-width: 1061px) and (max-width: 1180px) {
+  .project {
+    grid-template-columns: 148px minmax(0, 1fr);
+    gap: 15px;
+    padding: 12px;
+  }
+
+  .project__art {
+    min-height: 166px;
+  }
+
+  .mock {
+    --mock-scale: 0.93;
+  }
+}
+
+@media (max-width: 1060px) {
+  .page {
+    width: min(100% - 36px, 840px);
+  }
+
+  .profile-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero {
+    padding: clamp(30px, 5.2vw, 50px) clamp(26px, 5.2vw, 52px) clamp(28px, 4vw, 42px);
+  }
+
+  .hero__name-first {
+    font-size: clamp(4.5rem, 11.5vw, 7rem);
+  }
+
+  .hero__name-last {
+    font-size: clamp(4.7rem, 12vw, 7.3rem);
+    margin-left: clamp(18px, 4vw, 44px);
+  }
+
+  .hero__bio {
+    max-width: 56ch;
+    font-size: 0.98rem;
+  }
+
+  .hero__note {
+    margin-top: 0;
+  }
+
+  .hero__stamp {
+    display: none;
+  }
+
+  .details {
+    padding: clamp(28px, 5vw, 44px) clamp(26px, 5.2vw, 52px) clamp(28px, 4vw, 42px);
+    border-top: 1px solid var(--line);
+    border-left: 0;
+  }
+
+  .skills {
+    gap: 10px;
+  }
+
+  .skill {
+    padding: 14px 16px;
+  }
+
+  .skill__icon {
+    width: 44px;
+    height: 44px;
+  }
+
+  .skill__name {
+    font-size: 0.98rem;
+  }
+
+  .skill__meta {
+    font-size: 0.63rem;
+  }
+
+  .skill__desc {
+    font-size: 0.83rem;
+  }
+
+  .spotlight {
+    margin-top: 32px;
+  }
+
+  .project {
+    grid-template-columns: 188px minmax(0, 1fr);
+    gap: 22px;
+    padding: 14px;
+  }
+
+  .project__art {
+    min-height: 186px;
+  }
+
+  .mock {
+    --mock-scale: 1.06;
+  }
+
+  .project__body {
+    padding-right: 8px;
+  }
+
+  .project__title {
+    font-size: 1.48rem;
+  }
+
+  .project__desc {
+    max-width: 44ch;
+    font-size: 0.86rem;
+  }
+
+  .project__tags li {
+    font-size: 0.63rem;
+    padding: 5px 9px;
+  }
+
+  .icon-button {
+    width: 42px;
+    height: 42px;
+  }
+}
+
+@media (max-width: 640px) {
+  .page {
+    width: min(100% - 24px, 840px);
+    padding-top: 14px;
+    padding-bottom: 16px;
+  }
+
+  .topbar {
+    padding: 2px 4px 14px;
+  }
+
+  .profile-card {
+    border-radius: 27px;
+  }
+
+  .hero {
+    padding: 26px 22px 28px;
+  }
+
+  .hero__top {
+    gap: 12px;
+    margin-bottom: 26px;
+  }
+
+  .avatar {
+    width: 62px;
+    height: 62px;
+  }
+
+  .avatar__tile {
+    border-radius: 20px;
+  }
+
+  .avatar__letter {
+    font-size: 2.3rem;
+  }
+
+  .hero__location {
+    gap: 3px 6px;
+    font-size: 0.7rem;
+  }
+
+  .hero__headline {
+    margin-bottom: 20px;
+  }
+
+  .hero__name-first {
+    font-size: clamp(4.1rem, 19.5vw, 5.6rem);
+  }
+
+  .hero__name-last {
+    margin-top: 3px;
+    margin-left: clamp(14px, 6vw, 26px);
+    font-size: clamp(4.25rem, 20vw, 5.8rem);
+  }
+
+  .hero__role {
+    gap: 7px 9px;
+    margin-bottom: 14px;
+    font-size: 0.9rem;
+  }
+
+  .hero__role-badge {
+    padding: 4px 10px;
+    font-size: 0.64rem;
+  }
+
+  .hero__bio {
+    margin-bottom: 24px;
+    font-size: 0.9rem;
+    line-height: 1.68;
+  }
+
+  .hero__actions {
+    gap: 9px;
+    margin-bottom: 22px;
+  }
+
+  .btn {
+    min-height: 48px;
+    padding: 0 18px;
+    font-size: 0.82rem;
+  }
+
+  .hero__note {
+    font-size: 0.72rem;
+  }
+
+  .details {
+    padding: 26px 20px 26px;
+  }
+
+  .section-head {
+    margin-bottom: 14px;
+  }
+
+  .section-head--spotlight {
+    margin-bottom: 12px;
+  }
+
+  .section-head__count {
+    font-size: 1.9rem;
+  }
+
+  .skill {
+    gap: 11px;
+    padding: 12px 12px 12px 13px;
+    border-radius: 16px;
+  }
+
+  .skill__icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+  }
+
+  .skill__name {
+    font-size: 0.9rem;
+  }
+
+  .skill__meta {
+    font-size: 0.57rem;
+  }
+
+  .skill__desc {
+    font-size: 0.78rem;
+  }
+
+  .skill__index {
+    display: none;
+  }
+
+  .spotlight {
+    margin-top: 26px;
+  }
+
+  .project {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    padding: 11px 11px 17px;
+    border-radius: 20px;
+  }
+
+  .project__art {
+    min-height: 172px;
+    border-radius: 14px;
+  }
+
+  .mock {
+    --mock-scale: 1.14;
+  }
+
+  .project__body {
+    padding: 0 5px;
+  }
+
+  .project__meta {
+    margin-bottom: 6px;
+    font-size: 0.61rem;
+  }
+
+  .project__type {
+    font-size: 0.57rem;
+  }
+
+  .project__title {
+    margin-bottom: 7px;
+    font-size: 1.4rem;
+  }
+
+  .project__desc {
+    max-width: none;
+    margin-bottom: 13px;
+    font-size: 0.84rem;
+  }
+
+  .project__tags li {
+    padding: 5px 9px;
+    font-size: 0.63rem;
+  }
+
+  .spotlight__footer {
+    justify-content: center;
+    margin-top: 8px;
+    padding: 0;
+  }
+
+  .spotlight__dots {
+    margin-left: 0;
+  }
+
+  .spotlight__hint {
+    display: none;
+  }
+
+  .site-footer {
+    justify-content: center;
+    gap: 6px 16px;
+    padding-top: 16px;
+    text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .status-pill {
+    display: none;
+  }
+
+  .hero__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .btn {
+    width: 100%;
+  }
+
+  .hero__actions .btn svg {
+    margin-left: auto;
+  }
+
+  .hero__actions .btn--ghost svg {
+    margin-left: 0;
+  }
+
+  .hero__actions .btn--ghost {
+    justify-content: center;
+  }
+
+  .section-head__count {
+    display: none;
+  }
+
+  .site-footer__note {
+    order: 3;
+    flex-basis: 100%;
+    font-size: 0.72rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .page {
+    width: min(100% - 20px, 840px);
+  }
+
+  .hero {
+    padding: 24px 18px 26px;
+  }
+
+  .details {
+    padding: 24px 16px;
+  }
+
+  .topbar {
+    gap: 10px;
+  }
+
+  .brand {
+    font-size: 0.9rem;
+  }
+}
+
+@media (hover: none) {
+  .skill:hover,
+  .btn:hover,
+  .icon-button:hover {
+    transform: none;
+  }
 }
