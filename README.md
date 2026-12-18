@@ -47,6 +47,8 @@ Open <http://127.0.0.1:4173>. To use another port or host:
 PORT=8080 HOST=0.0.0.0 npm start
 ```
 
+If `4173` is already in use, stop the other Node server or choose another port. In PowerShell, use `$env:PORT='8080'; npm start`; in Bash, use `PORT=8080 npm start`.
+
 The site is fully static and works without a build step:
 
 - Keep `index.html`, `styles.css`, `script.js`, and the `assets/` folder together.

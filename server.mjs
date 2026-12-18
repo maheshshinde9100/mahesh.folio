@@ -97,6 +97,21 @@ const isDirectRun = process.argv[1] && path.resolve(process.argv[1]) === fileURL
 
 if (isDirectRun) {
   const server = createStaticServer();
+
+  server.on('error', (error) => {
+    const portHint = process.platform === 'win32'
+      ? `$env:PORT='8080'; npm start`
+      : 'PORT=8080 npm start';
+
+    if (error.code === 'EADDRINUSE') {
+      console.error(`Port ${PORT} is already in use on ${HOST}. Stop the other server or use another port: ${portHint}`);
+    } else {
+      console.error(`Could not start the server: ${error.message}`);
+    }
+
+    process.exit(1);
+  });
+
   server.listen(PORT, HOST, () => {
     console.log(`Profile card running at http://${HOST}:${PORT}`);
   });
