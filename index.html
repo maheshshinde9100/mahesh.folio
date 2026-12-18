@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f2eee4">
+  <meta name="description" content="Mahesh Shinde is a software engineer building calm, capable products with C#, JavaScript, and thoughtful UI engineering.">
+  <meta name="author" content="Mahesh Shinde">
+  <title>Mahesh Shinde — Software Engineer</title>
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23ff6038'/%3E%3Cpath d='M16 47V17l16 21 16-21v30' fill='none' stroke='%23fffaf4' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+
+  <script>
+    (() => {
+      const storageKey = 'avefold-theme';
+      const root = document.documentElement;
+      let theme;
+
+      try {
+        const stored = localStorage.getItem(storageKey);
+        if (stored === 'light' || stored === 'dark') theme = stored;
+      } catch {
+        /* Storage can be unavailable in strict privacy modes. */
+      }
+
+      if (!theme) {
+        theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+
+      root.dataset.theme = theme;
+      const themeColor = document.querySelector('meta[name="theme-color"]');
+      if (themeColor) themeColor.setAttribute('content', theme === 'dark' ? '#090a0f' : '#f2eee4');
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to profile</a>
+
+  <div class="backdrop" aria-hidden="true">
+    <span class="backdrop__orb backdrop__orb--coral"></span>
+    <span class="backdrop__orb backdrop__orb--violet"></span>
+    <span class="backdrop__orb backdrop__orb--mint"></span>
+    <span class="backdrop__grid"></span>
+  </div>
+
+  <div class="page">
+    <header class="topbar">
+      <a class="brand" href="#main-content" aria-label="Mahesh Shinde, back to profile">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4.5 18V6.5L12 15l7.5-8.5V18"/>
+          </svg>
+        </span>
+        <span class="brand__word">mahesh<span class="brand__dot">.</span>folio</span>
+      </a>
+
+      <div class="topbar__actions">
+        <span class="status-pill">
+          <span class="status-pill__dot" aria-hidden="true"></span>
+          <span>Open to work</span>
+        </span>
+
+        <button class="theme-toggle" type="button" id="theme-toggle" data-theme-toggle aria-label="Switch to dark theme" aria-pressed="false" title="Switch to dark theme">
+          <span class="theme-toggle__track" aria-hidden="true">
+            <span class="theme-toggle__icon theme-toggle__icon--sun">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="4"/>
+                <path d="M12 2.5v2M12 19.5v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2.5 12h2M19.5 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
+              </svg>
+            </span>
+            <span class="theme-toggle__icon theme-toggle__icon--moon">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.2 14.3A8.4 8.4 0 0 1 9.7 3.8a8.4 8.4 0 1 0 10.5 10.5Z"/>
+              </svg>
+            </span>
+            <span class="theme-toggle__thumb"></span>
+          </span>
+        </button>
+      </div>
+    </header>
+
+    <main class="profile-card" id="main-content">
+      <section class="hero" aria-labelledby="profile-name">
+        <div class="hero__top">
+          <div class="avatar" aria-hidden="true">
+            <div class="avatar__tile">
+              <span class="avatar__letter">M</span>
+              <svg class="avatar__spark" viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                <path d="M12 1.8c.6 5.9 4.3 9.6 10.2 10.2-5.9.6-9.6 4.3-10.2 10.2C11.4 16.3 7.7 12.6 1.8 12 7.7 11.4 11.4 7.7 12 1.8Z"/>
+              </svg>
+            </div>
+            <span class="avatar__presence"></span>
+          </div>
+
+          <p class="hero__location">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 21s6.5-5.4 6.5-11a6.5 6.5 0 1 0-13 0C5.5 15.6 12 21 12 21Z"/>
+              <circle cx="12" cy="10" r="2.3"/>
+            </svg>
+            <span>Based in India</span>
+            <span class="hero__location-sep" aria-hidden="true">/</span>
+            <span>IST · UTC+5:30</span>
+          </p>
+        </div>
+
+        <div class="hero__headline">
+          <p class="hero__eyebrow">Hello, I’m</p>
+          <h1 class="hero__name" id="profile-name">
+            <span class="hero__name-first">Mahesh</span>
+            <span class="hero__name-last">Shinde<span class="hero__name-dot" aria-hidden="true">.</span></span>
+          </h1>
+        </div>
+
+        <p class="hero__role">
+          <span class="hero__role-badge">Software Engineer</span>
+          <span class="hero__role-text">turning complex problems into <em>calm, capable</em> products.</span>
+        </p>
+
+        <p class="hero__bio">
+          I pair dependable .NET backends with interfaces that feel effortless — sweating the small details so the people using them don’t have to.
+        </p>
+
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="mailto:hello@mahesh.dev?subject=Let%27s%20work%20together">
+            <span>Let’s work together</span>
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 17 17 7M8 7h9v9"/>
+            </svg>
+          </a>
+          <button class="btn btn--ghost" type="button" data-copy-email data-email="hello@mahesh.dev">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="11" height="11" rx="2.5"/>
+              <path d="M5 15H4.5A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5V5"/>
+            </svg>
+            <span data-copy-label>Copy email</span>
+          </button>
+        </div>
+
+        <div class="hero__note">
+          <span class="hero__note-line" aria-hidden="true"></span>
+          <p>Open to software engineering roles &amp; thoughtful collaborations.</p>
+        </div>
+
+        <span class="hero__stamp" aria-hidden="true">PORTFOLIO — 2026</span>
+      </section>
+
+      <div class="details">
+        <section class="toolkit" aria-labelledby="toolkit-title">
+          <header class="section-head">
+            <div>
+              <p class="section-head__kicker">Toolkit</p>
+              <h2 class="section-head__title" id="toolkit-title">Three crafts, <em>one standard.</em></h2>
+            </div>
+            <span class="section-head__count" aria-hidden="true">03</span>
+          </header>
+
+          <ul class="skills" role="list">
+            <li class="skill" data-skill style="--skill-hue: 255 86% 64%;">
+              <span class="skill__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m8.5 8-4 4 4 4M15.5 8l4 4-4 4M13.5 5.5l-3 13"/>
+                </svg>
+              </span>
+              <div class="skill__content">
+                <div class="skill__head">
+                  <h3 class="skill__name">C# &amp; .NET</h3>
+                  <span class="skill__meta">Backend · Desktop</span>
+                </div>
+                <p class="skill__desc">Dependable APIs, desktop tools, and clean architecture built to last.</p>
+              </div>
+              <span class="skill__index" aria-hidden="true">01</span>
+            </li>
+
+            <li class="skill" data-skill style="--skill-hue: 18 95% 58%;">
+              <span class="skill__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M13.2 2.8 5.4 13h5.4l-.9 8.2L17.6 11h-5.5l1.1-8.2Z"/>
+                </svg>
+              </span>
+              <div class="skill__content">
+                <div class="skill__head">
+                  <h3 class="skill__name">JavaScript</h3>
+                  <span class="skill__meta">Interaction</span>
+                </div>
+                <p class="skill__desc">Fast, accessible interfaces powered by modern browser APIs.</p>
+              </div>
+              <span class="skill__index" aria-hidden="true">02</span>
+            </li>
+
+            <li class="skill" data-skill style="--skill-hue: 164 72% 40%;">
+              <span class="skill__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3.5 20 8v8l-8 4.5L4 16V8l8-4.5Z"/>
+                  <path d="m4.4 8.2 7.6 4.3 7.6-4.3M12 12.5v8"/>
+                </svg>
+              </span>
+              <div class="skill__content">
+                <div class="skill__head">
+                  <h3 class="skill__name">UI Engineering</h3>
+                  <span class="skill__meta">Design systems</span>
+                </div>
+                <p class="skill__desc">Responsive layouts, design tokens, and motion with a purpose.</p>
+              </div>
+              <span class="skill__index" aria-hidden="true">03</span>
+            </li>
+          </ul>
+        </section>
+
+        <section class="spotlight" aria-labelledby="spotlight-title">
+          <header class="section-head section-head--spotlight">
+            <div>
+              <p class="section-head__kicker">Project spotlight</p>
+              <h2 class="section-head__title" id="spotlight-title">Selected <em>work.</em></h2>
+            </div>
+            <div class="spotlight__controls">
+              <button class="icon-button" type="button" data-spotlight-prev aria-label="Previous project" aria-controls="spotlight-track">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M19 12H5M11 6l-6 6 6 6"/>
+                </svg>
+              </button>
+              <button class="icon-button" type="button" data-spotlight-next aria-label="Next project" aria-controls="spotlight-track">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14M13 6l6 6-6 6"/>
+                </svg>
+              </button>
+            </div>
+          </header>
+
+          <div class="spotlight__stage" role="group" aria-roledescription="carousel" aria-label="Selected projects" data-spotlight>
+            <div class="spotlight__viewport" data-spotlight-viewport>
+              <div class="spotlight__track" id="spotlight-track" data-spotlight-track>
+                <article class="project" data-slide aria-roledescription="slide" aria-label="1 of 3: Ledgerly">
+                  <div class="project__art project__art--ledgerly" aria-hidden="true">
+                    <span class="art-orb art-orb--one"></span>
+                    <span class="art-orb art-orb--two"></span>
+                    <div class="mock mock--ledgerly">
+                      <div class="mock__chrome"><i></i><i></i><i></i><span>ledgerly.app</span></div>
+                      <div class="mock__canvas">
+                        <div class="mock__row">
+                          <span class="mock__label">Total balance</span>
+                          <span class="mock__badge">+12.4%</span>
+                        </div>
+                        <strong class="mock__value">$12,480</strong>
+                        <div class="mock__bars">
+                          <i style="--bar: 36%"></i>
+                          <i style="--bar: 58%"></i>
+                          <i style="--bar: 44%"></i>
+                          <i style="--bar: 78%"></i>
+                          <i style="--bar: 66%"></i>
+                          <i style="--bar: 94%"></i>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="project__body">
+                    <div class="project__meta">
+                      <span class="project__number">01 / 03</span>
+                      <span class="project__type">Desktop app</span>
+                    </div>
+                    <h3 class="project__title">Ledgerly</h3>
+                    <p class="project__desc">Offline-first personal finance with clear reports and keyboard-friendly flows.</p>
+                    <ul class="project__tags" role="list" aria-label="Technologies used">
+                      <li>C#</li>
+                      <li>WinForms</li>
+                      <li>SQLite</li>
+                    </ul>
+                  </div>
+                </article>
+
+                <article class="project" data-slide aria-roledescription="slide" aria-label="2 of 3: Pulseboard" aria-hidden="true" inert>
+                  <div class="project__art project__art--pulseboard" aria-hidden="true">
+                    <span class="art-orb art-orb--one"></span>
+                    <span class="art-orb art-orb--two"></span>
+                    <div class="mock mock--pulse">
+                      <div class="mock__ring">
+                        <span>72<small>%</small></span>
+                      </div>
+                      <div class="mock__pulse-copy">
+                        <span class="mock__label">Today’s focus</span>
+                        <div class="mock__task"><i></i><span></span></div>
+                        <div class="mock__task"><i></i><span></span></div>
+                        <div class="mock__task mock__task--done"><i></i><span></span></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="project__body">
+                    <div class="project__meta">
+                      <span class="project__number">02 / 03</span>
+                      <span class="project__type">Web dashboard</span>
+                    </div>
+                    <h3 class="project__title">Pulseboard</h3>
+                    <p class="project__desc">A calm daily dashboard that turns scattered tasks into one clear today view.</p>
+                    <ul class="project__tags" role="list" aria-label="Technologies used">
+                      <li>JavaScript</li>
+                      <li>Web APIs</li>
+                      <li>CSS</li>
+                    </ul>
+                  </div>
+                </article>
+
+                <article class="project" data-slide aria-roledescription="slide" aria-label="3 of 3: Paperplane" aria-hidden="true" inert>
+                  <div class="project__art project__art--paperplane" aria-hidden="true">
+                    <span class="art-orb art-orb--one"></span>
+                    <span class="art-orb art-orb--two"></span>
+                    <div class="mock mock--paper">
+                      <div class="mock__type">
+                        <span class="mock__aa">Aa</span>
+                        <span class="mock__swatches"><i></i><i></i><i></i></span>
+                      </div>
+                      <div class="mock__pillrow">
+                        <span class="mock__pill">Primary</span>
+                        <span class="mock__toggle"></span>
+                      </div>
+                      <div class="mock__lines"><i></i><i></i></div>
+                    </div>
+                  </div>
+
+                  <div class="project__body">
+                    <div class="project__meta">
+                      <span class="project__number">03 / 03</span>
+                      <span class="project__type">Design system</span>
+                    </div>
+                    <h3 class="project__title">Paperplane</h3>
+                    <p class="project__desc">A tiny component playground exploring tactile states, motion, and contrast.</p>
+                    <ul class="project__tags" role="list" aria-label="Technologies used">
+                      <li>CSS</li>
+                      <li>Accessibility</li>
+                      <li>Motion</li>
+                    </ul>
+                  </div>
+                </article>
+              </div>
+            </div>
+
+            <div class="spotlight__footer">
+              <div class="spotlight__dots" role="group" aria-label="Choose a project">
+                <button class="spotlight__dot is-active" type="button" data-spotlight-dot="0" aria-label="Show project 1: Ledgerly" aria-current="true"></button>
+                <button class="spotlight__dot" type="button" data-spotlight-dot="1" aria-label="Show project 2: Pulseboard"></button>
+                <button class="spotlight__dot" type="button" data-spotlight-dot="2" aria-label="Show project 3: Paperplane"></button>
+              </div>
+              <p class="spotlight__hint" aria-hidden="true"><kbd>←</kbd><kbd>→</kbd><span>to explore</span></p>
+            </div>
+            <p class="sr-only" aria-live="polite" aria-atomic="true" data-spotlight-status>Project 1 of 3: Ledgerly</p>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <p class="site-footer__copy">© <span data-year>2026</span> Mahesh Shinde</p>
+      <p class="site-footer__note">Hand-coded with semantic HTML, modern CSS &amp; vanilla JS.</p>
+      <a class="site-footer__top" href="#main-content">
+        <span>Back to top</span>
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 19V5M6 11l6-6 6 6"/>
+        </svg>
+      </a>
+    </footer>
+  </div>
+
+  <div class="toast" data-toast role="status" aria-live="polite" aria-atomic="true">
+    <span class="toast__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m5 12.5 4.5 4.5L19 7.5"/>
+      </svg>
+    </span>
+    <span data-toast-message></span>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
